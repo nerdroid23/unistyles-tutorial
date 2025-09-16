@@ -53,6 +53,8 @@ const breakpoints = {
   xl: 1200,
 };
 
+export type Accents = keyof (typeof lightTheme)["colors"]["accents"];
+
 type AppBreakpoints = typeof breakpoints;
 type AppThemes = typeof appThemes;
 

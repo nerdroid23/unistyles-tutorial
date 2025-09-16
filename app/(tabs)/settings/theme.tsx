@@ -1,7 +1,10 @@
+import { Button } from "@/components/button";
 import { SettingOptionRadio } from "@/components/setting-option-radio";
 import { ThemeColor } from "@/components/theme-color";
+import { useStore } from "@/stores";
+import { router } from "expo-router";
 import React from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import {
   StyleSheet,
   UnistylesRuntime,
@@ -10,9 +13,14 @@ import {
 
 export default function SettingsThemeScreen() {
   const { rt } = useUnistyles();
+  const { setPreferredTheme, preferredTheme } = useStore();
+  const [selectedTheme, setSelectedTheme] = React.useState<
+    "light" | "dark" | "system"
+  >(preferredTheme);
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <Text>{preferredTheme}</Text>
       <SettingOptionRadio
         label="System"
         isSelected={rt.hasAdaptiveThemes}
@@ -20,7 +28,7 @@ export default function SettingsThemeScreen() {
           if (rt.hasAdaptiveThemes) {
             return;
           }
-
+          setSelectedTheme("system");
           UnistylesRuntime.setAdaptiveThemes(true);
         }}
       />
@@ -38,14 +46,30 @@ export default function SettingsThemeScreen() {
         <View style={styles.row}>
           <ThemeColor
             label="light"
-            onPress={() => UnistylesRuntime.setTheme("light")}
+            onPress={() => {
+              UnistylesRuntime.setTheme("light");
+              setSelectedTheme("light");
+            }}
           />
           <ThemeColor
             label="dark"
-            onPress={() => UnistylesRuntime.setTheme("dark")}
+            onPress={() => {
+              UnistylesRuntime.setTheme("dark");
+              setSelectedTheme("dark");
+            }}
           />
         </View>
       )}
+
+      <View style={styles.buttonContainer}>
+        <Button
+          label="Save"
+          onPress={() => {
+            setPreferredTheme(selectedTheme);
+            router.back();
+          }}
+        />
+      </View>
     </ScrollView>
   );
 }
@@ -61,5 +85,8 @@ const styles = StyleSheet.create((theme, rt) => ({
     justifyContent: "center",
     flexDirection: "row",
     gap: theme.gap(2),
+  },
+  buttonContainer: {
+    marginBottom: rt.insets.bottom,
   },
 }));

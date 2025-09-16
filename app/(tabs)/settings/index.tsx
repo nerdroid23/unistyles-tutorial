@@ -1,5 +1,6 @@
 import { SettingTile } from "@/components/setting-tile";
 import { ThemedText } from "@/components/themed-text";
+import { useStore } from "@/stores";
 import { router } from "expo-router";
 import { ScrollView, View } from "react-native";
 import {
@@ -12,6 +13,7 @@ const StyledScrollView = withUnistyles(ScrollView);
 
 export default function SettingsScreen() {
   const systemTheme = UnistylesRuntime.hasAdaptiveThemes;
+  const { preferredAccent, preferredTheme } = useStore();
 
   return (
     <StyledScrollView contentContainerStyle={styles.scrollView}>
@@ -19,13 +21,13 @@ export default function SettingsScreen() {
       <View style={styles.settingsContainer}>
         <SettingTile
           settingName="Theme"
-          selectedValue="Light"
+          selectedValue={preferredTheme}
           description={systemTheme ? "System" : "User"}
           onPress={() => router.push("/(tabs)/settings/theme")}
         />
         <SettingTile
           settingName="App accent"
-          selectedValue="Default"
+          selectedValue={preferredAccent}
           description="Primary app color"
           onPress={() => router.push("/(tabs)/settings/accent")}
         />

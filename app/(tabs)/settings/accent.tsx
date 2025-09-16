@@ -1,5 +1,7 @@
+import { Button } from "@/components/button";
 import { ThemedText } from "@/components/themed-text";
-import { Button } from "@/components/ui/button";
+import { useStore } from "@/stores";
+import { Accents } from "@/unistyles";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
@@ -8,8 +10,9 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 export default function SettingsAccentScreen() {
   const { theme } = useUnistyles();
   const allAccents = theme.colors.accents;
+  const { setPreferredAccent, preferredAccent } = useStore();
   const [selectedAccent, setSelectedAccent] =
-    useState<keyof typeof allAccents>("banana");
+    useState<Accents>(preferredAccent);
 
   return (
     <View style={styles.container}>
@@ -36,6 +39,7 @@ export default function SettingsAccentScreen() {
           label="Save"
           accent={selectedAccent}
           onPress={() => {
+            setPreferredAccent(selectedAccent);
             router.back();
           }}
         />
@@ -44,7 +48,7 @@ export default function SettingsAccentScreen() {
   );
 }
 
-const styles = StyleSheet.create((theme, rt) => ({
+export const styles = StyleSheet.create((theme, rt) => ({
   container: {
     flex: 1,
   },

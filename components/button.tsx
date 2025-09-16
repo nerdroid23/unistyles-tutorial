@@ -1,3 +1,4 @@
+import { useStore } from "@/stores";
 import { Pressable } from "react-native";
 import Animated, {
   useAnimatedStyle,
@@ -5,7 +6,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { StyleSheet, UnistylesVariants } from "react-native-unistyles";
 import { useAnimatedVariantColor } from "react-native-unistyles/reanimated";
-import { ThemedText } from "../themed-text";
+import { ThemedText } from "./themed-text";
 
 interface ButtonProps extends UnistylesVariants<typeof style> {
   label: string;
@@ -17,8 +18,10 @@ export const Button: React.FunctionComponent<ButtonProps> = ({
   accent,
   onPress,
 }) => {
+  const { preferredAccent } = useStore();
+
   style.useVariants({
-    accent,
+    accent: accent ?? preferredAccent,
   });
 
   const color = useAnimatedVariantColor(style.buttonColor, "backgroundColor");
