@@ -1,19 +1,19 @@
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
+import { ScrollView } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-export default function HomeScreen() {
+export default function PlaylistScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">Home Screen</ThemedText>
-    </ThemedView>
+    <ScrollView contentContainerStyle={styles.container}>
+      <ThemedText type="title">Playlist</ThemedText>
+    </ScrollView>
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
+const styles = StyleSheet.create((theme, rt) => ({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    marginTop: rt.insets.top,
+    paddingHorizontal: theme.gap(2),
   },
 }));
